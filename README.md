@@ -1,5 +1,4 @@
-A Vedic astrology & numerology app that reads your birth chart from the actual sky — no AI, no API, no server.
-
+A Vedic astrology & numerology app that reads your birth chart from the actual sky 
 Enter your full name, date of birth, time of birth, and birthplace coordinates, and Ektara computes your Mulank and Bhagyank numerology numbers, casts your Kundli (birth chart) using real planetary positions, and generates a full reading covering personality, love, career, success, health, and remedies.
 
 
