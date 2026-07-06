@@ -1,52 +1,90 @@
-A Vedic astrology & numerology app that reads your birth chart from the actual sky 
-Enter your full name, date of birth, time of birth, and birthplace coordinates, and Ektara computes your Mulank and Bhagyank numerology numbers, casts your Kundli (birth chart) using real planetary positions, and generates a full reading covering personality, love, career, success, health, and remedies.
+# Ektara
 
+Ektara is a browser-based Vedic astrology and numerology application that generates a birth chart (Kundli) using astronomical calculations instead of pre-generated data or AI. Given your birth details, it calculates planetary positions, ascendant, houses, numerology numbers, and generates a Jyotish-based interpretation.
 
-What it does
+Everything runs locally in your browser. No backend, database, or account is required.
 
+## Features
 
-Mulank (Birth Number) and Bhagyank (Destiny Number) — calculated with exact numerology arithmetic from your date of birth.
-Planetary positions — the Sun, Moon, Mercury, Venus, Mars, Jupiter, Saturn, Rahu, and Ketu are placed using real orbital mechanics: Meeus low-precision solar/lunar formulas and JPL Keplerian elements for the planets, converted to the sidereal zodiac with the Lahiri ayanamsa.
-Ascendant & Houses — your rising sign is calculated from local sidereal time, latitude, and longitude, and all 12 houses are laid out using the classical whole-sign house system.
-Kundli chart — an interactive North Indian style diamond chart showing every planet in its house.
-Readings — personality, love & relationships, career, success & wealth, health, and remedies, generated from your actual placements using classical Jyotish rules (each planet's significations combined with the house/sign it occupies).
+* Calculates **Mulank (Birth Number)** and **Bhagyank (Destiny Number)** from your date of birth.
+* Computes the positions of the Sun, Moon, Mercury, Venus, Mars, Jupiter, Saturn, Rahu, and Ketu.
+* Calculates the **Ascendant (Lagna)** from your birth time and birthplace.
+* Generates all 12 houses using the **Whole Sign House System**.
+* Displays an interactive **North Indian style Kundli**.
+* Provides readings for:
 
+  * Personality
+  * Love & Relationships
+  * Career
+  * Wealth & Success
+  * Health
+  * Traditional Vedic Remedies
 
-How it works — no AI, no backend
+## How it works
 
-Ektara is a single, self-contained HTML file. Every calculation — numerology, planetary longitudes, ascendant, houses, and the written reading — runs entirely in your browser using deterministic astronomical formulas and rule-based templates. There is no call to any AI model and no server involved in generating your chart.
+Ektara is a single HTML file containing all of the application's HTML, CSS, and JavaScript.
 
-The only optional network request is a free lookup (OpenStreetMap/Nominatim) to convert a place name into latitude/longitude if you use the "Find Coordinates" helper — and even that is optional, since you can type your coordinates in directly.
+The application performs every calculation directly in the browser, including:
 
-Using the app
+* Numerology calculations
+* Planetary longitudes
+* Sidereal zodiac conversion
+* Ascendant calculation
+* House generation
+* Rule-based interpretations
 
+No information is sent to a server.
 
-Open astrology-app-no-api.html in any modern browser (Chrome, Edge, Firefox, Safari). No installation, no server, no internet connection required except for the optional coordinate lookup.
-Fill in:
+The only optional network request is the **Find Coordinates** feature, which uses OpenStreetMap's Nominatim service to convert a place name into latitude and longitude. You can also enter coordinates manually and use the application completely offline.
 
-Full Name
-Date of Birth
-Time of Birth
-Latitude & Longitude of your birthplace (use "Find Coordinates," or search "[your city] latitude longitude" and enter them manually)
-Time Zone at Birth (UTC offset in effect at that place and date)
+## Running the project
 
+Download or clone the repository and open `index.html` (or `astrology-app-no-api.html`) in any modern browser.
 
+No installation, dependencies, build process, or server setup is required.
 
-Click Reveal My Chart.
+## Input
 
+The application requires:
 
-Accuracy notes
+* Full Name
+* Date of Birth
+* Time of Birth
+* Latitude
+* Longitude
+* Time Zone (UTC offset at birth)
 
+After entering the details, click **Reveal My Chart**.
 
-Planetary longitudes are accurate to well under 1° — precise enough for correct sign and house placement in virtually all cases, but not observatory-grade (won't match professional ephemeris software like Swiss Ephemeris to the arcsecond).
-The Lahiri ayanamsa is approximated with a standard linear formula rather than a full precession model.
-House system used is whole sign (each house = one full zodiac sign from the ascendant), the traditional system in Vedic Rashi charts.
-Readings are for reflection and entertainment. Ektara is not a substitute for a professional Jyotish consultation, and nothing in the app constitutes medical, legal, or financial advice.
+## Accuracy
 
+Planetary positions are calculated using:
 
-Tech
+* Meeus low-precision solar and lunar algorithms
+* Approximate JPL/Standish Keplerian elements for the planets
+* Lahiri ayanamsa for sidereal conversion
 
+The resulting planetary positions are generally accurate to well under one degree, which is sufficient for sign and house placement in most cases. The calculations are not intended to replace professional ephemeris software such as Swiss Ephemeris.
 
-Single static index.html — HTML, CSS, and vanilla JavaScript, no build step, no dependencies.
-Astronomy: Meeus solar/lunar formulas, JPL/Standish approximate Keplerian elements for Mercury–Saturn, mean lunar node for Rahu/Ketu.
-Optional geocoding: OpenStreetMap Nominatim (free, no API key).
+The application uses the **Whole Sign House System**, where each house corresponds to one complete zodiac sign beginning with the ascendant.
+
+## Tech Stack
+
+* HTML
+* CSS
+* Vanilla JavaScript
+
+### Astronomy
+
+* Meeus Solar & Lunar Algorithms
+* JPL/Standish Approximate Keplerian Elements
+* Mean Lunar Node (Rahu & Ketu)
+* Lahiri Ayanamsa
+
+### Optional Service
+
+* OpenStreetMap Nominatim (for place-to-coordinate lookup)
+
+## Disclaimer
+
+This project is intended for educational and personal use. The generated readings are based on traditional Vedic astrology rules and should not be considered medical, legal, or financial advice.
